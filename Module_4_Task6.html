@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 6 Chuck Norris Joke Search</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      padding: 8px;
+      font-size: 16px;
+      flex: 1;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    input[type="submit"] {
+      padding: 8px 16px;
+      font-size: 16px;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    article {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: #fafafa;
+    }
+    article p {
+      margin: 0;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Assignment 6 Chuck Norris Joke Search</h1>
+  <form id="joke-form">
+    <input id="joke-query" type="text" placeholder="Enter any topic.">
+    <input type="submit" value="Search Jokes">
+  </form>
+  <div id="jokes"></div>
+  <script>
+    'use strict';
+    const jokeForm = document.querySelector('#joke-form');
+    jokeForm.addEventListener('submit', async function(evt) {
+      evt.preventDefault();
+      const query = document.querySelector('#joke-query').value;
+      try {
+        const response = await fetch(`https://api.chucknorris.io/jokes/search?query=${query}`);
+        if (!response.ok) {
+          throw new Error('Request failed');
+        }
+        const data = await response.json();
+        const jokes = data.result;
+        displayJokes(jokes);
+      } catch (error) {
+        console.log('Error:', error.message);
+      }
+    });
+    function displayJokes(jokes) {
+      const jokesDiv = document.querySelector('#jokes');
+      jokesDiv.innerHTML = '';
+      if (jokes.length === 0) {
+        jokesDiv.innerHTML = '<p>No jokes found. Try a different topic!</p>';
+        return;
+      }
+      jokes.forEach(function(joke) {
+        const article = document.createElement('article');
+        article.innerHTML = `<p>${joke.value}</p>`;
+        jokesDiv.appendChild(article);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 5  Random Chuck Norris Joke</title>
+</head>
+<body>
+  <h1>Assignment 5 - Random Chuck Norris Joke</h1>
+  <p>Open the Console (F12) to see the joke. Reload the page for a new joke!</p>
+  <script>
+    'use strict';
+    async function getRandomJoke() {
+      try {
+        const response = await fetch('https://api.chucknorris.io/jokes/random');
+        const data = await response.json();
+        console.log(data.value);
+      } catch (error) {
+        console.log('Error:', error.message);
+      }
+    }
+    getRandomJoke();
+  </script>
+</body>
+</html>
